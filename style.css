@@ -167,8 +167,8 @@ html, body {
   transition: opacity 0.15s ease;
 }
 
-.nav-link { font-size: calc(var(--size-hand) * 1.21); }
-.sub-link { font-size: calc(var(--size-hand) * 1.07); }
+.nav-link { font-size: calc(var(--size-hand) * 1.1); }
+.sub-link { font-size: calc(var(--size-hand) * 0.97); }
 .nav-link:hover, .sub-link:hover,
 .nav-link.active, .sub-link.active {
   opacity: 1;
