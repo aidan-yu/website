@@ -1,0 +1,7 @@
+# Full-resolution timeline media is hosted on Cloudflare R2
+# (keep local copies on disk so build.py can generate thumbs & metadata)
+assets/timeline/
+
+# Python bytecode
+__pycache__/
+*.pyc

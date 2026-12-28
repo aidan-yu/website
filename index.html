@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>archive</title>
+
+  <!-- Fonts: Gaegu + Google Sans Code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&family=Google+Sans+Code:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet + MarkerCluster CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+
+  <link rel="stylesheet" href="style.css?v=21" />
+  <link rel="stylesheet" href="style.css?v=23" />
+</head>
+<body>
+  <!-- Hidden SVG filter: tiny grain + 0.3px Gaussian blur for analog ink look -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="ink-bleed" x="-5%" y="-15%" width="110%" height="130%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.55" xChannelSelector="R" yChannelSelector="G" result="textured" />
+        <feGaussianBlur in="textured" stdDeviation="0.225" />
+      </filter>
+    </defs>
+  </svg>
+
+  <main class="stage">
+    <!-- Static 120 Film Frame -->
+    <div class="film-frame">
+      <div class="rebate rebate-top" aria-hidden="true">
+        <span>120 FILM</span>
+        <span id="frame-label">01 · HOME</span>
+        <span>2026</span>
+      </div>
+
+      <!-- Interior Window (lightbox expands INSIDE here, still within the 120 frame) -->
+      <div class="frame-inner">
+        <!-- Left Navigation Rail -->
+        <nav class="sidebar" aria-label="Site navigation">
+          <ul class="nav-group">
+            <li><button class="nav-link ink active" data-page="home" data-frame="01">home</button></li>
+            <li>
+              <button class="nav-link ink" data-page="album" data-frame="02">photo album</button>
+              <ul class="sub-nav">
+                <li><button class="sub-link ink" data-album-tab="timeline">timeline</button></li>
+                <li><button class="sub-link ink" data-album-tab="galleries">galleries</button></li>
+              </ul>
+            </li>
+            <li><button class="nav-link ink" data-page="projects" data-frame="03">projects</button></li>
+            <li><button class="nav-link ink" data-page="map" data-frame="04">map</button></li>
+            <li>
+              <button class="nav-link ink" data-page="engineering" data-frame="05">resumes</button>
+              <ul class="sub-nav">
+                <li><button class="sub-link ink" data-eng-tab="resume">resume</button></li>
+                <li><button class="sub-link ink" data-eng-tab="portfolio">portfolio</button></li>
+                <li><button class="sub-link ink" data-eng-tab="cv">cv</button></li>
+              </ul>
+            </li>
+            <li><button class="nav-link ink" data-page="lists" data-frame="06">lists</button></li>
+            <li><button class="nav-link ink" data-page="links" data-frame="07">links</button></li>
+          </ul>
+        </nav>
+
+        <!-- Right Scrollable Viewport -->
+        <div class="viewport" id="viewport">
+
+          <!-- 1. HOME -->
+          <section class="page page-home active" id="page-home">
+            <!-- intentionally left blank for now -->
+          </section>
+
+          <!-- 2. PHOTO ALBUM (Timeline w/ right-hand month outline + Galleries) -->
+          <section class="page" id="page-album">
+            <header class="page-head">
+              <h1 class="ink">photo album</h1>
+              <div class="tab-bar">
+                <button class="tab-btn ink active" data-album-tab="timeline">timeline</button>
+                <button class="tab-btn ink" data-album-tab="galleries">galleries</button>
+              </div>
+            </header>
+
+            <!-- 2A. TIMELINE VIEW -->
+            <div class="album-panel active" id="album-timeline">
+              <div class="timeline-layout">
+                <div class="timeline-feed" id="timeline-feed">
+
+                  <section class="month-section" id="m-2026-12" data-month-label="dec 2026">
+                    <h2 class="month-heading ink">december 2026</h2>
+                    <div class="timeline-items">
+                      <figure class="media-item">
+                        <img src="assets/timeline/sample-1.jpg" alt="December frame" data-expand="image" onerror="this.classList.add('is-placeholder')" />
+                      </figure>
+                      <!-- Chromeless inline video; playbar appears after expanding in-frame -->
+                      <figure class="media-item">
+                        <video src="assets/timeline/sample-clip.mp4" autoplay loop muted playsinline data-expand="video"></video>
+                      </figure>
+                    </div>
+                  </section>
+
+                  <section class="month-section" id="m-2026-11" data-month-label="nov 2026">
+                    <h2 class="month-heading ink">november 2026</h2>
+                    <div class="timeline-items">
+                      <figure class="media-item">
+                        <img src="assets/timeline/sample-2.jpg" alt="November frame" data-expand="image" onerror="this.classList.add('is-placeholder')" />
+                      </figure>
+                    </div>
+                  </section>
+
+                  <section class="month-section" id="m-2026-10" data-month-label="oct 2026">
+                    <h2 class="month-heading ink">october 2026</h2>
+                    <div class="timeline-items">
+                      <figure class="media-item">
+                        <img src="assets/timeline/sample-3.jpg" alt="October frame" data-expand="image" onerror="this.classList.add('is-placeholder')" />
+                      </figure>
+                    </div>
+                  </section>
+
+                </div>
+
+                <!-- Sticky Google-Docs-style right outline (auto-populated from month sections) -->
+                <aside class="month-outline" id="month-outline" aria-label="Months outline"></aside>
+              </div>
+            </div>
+
+            <!-- 2B. GALLERIES VIEW -->
+            <div class="album-panel" id="album-galleries">
+              <div class="sub-tabs">
+                <button class="gallery-filter ink active" data-gallery="nature">nature</button>
+                <button class="gallery-filter ink" data-gallery="portraits">portraits</button>
+                <button class="gallery-filter ink" data-gallery="grad">grad</button>
+              </div>
+
+              <div class="gallery-grid" id="gallery-grid">
+                <figure class="media-item" data-gallery-cat="nature" data-orient="landscape">
+                  <img src="assets/galleries/sample-2.jpg" alt="Nature photo" data-expand="image" onerror="this.classList.add('is-placeholder')" />
+                </figure>
+                <figure class="media-item" data-gallery-cat="portraits" data-orient="portrait">
+                  <img src="assets/galleries/sample-3.jpg" alt="Portrait photo" data-expand="image" onerror="this.classList.add('is-placeholder')" />
+                </figure>
+                <figure class="media-item" data-gallery-cat="grad" data-orient="portrait">
+                  <img src="assets/galleries/sample-1.jpg" alt="Grad photo" data-expand="image" onerror="this.classList.add('is-placeholder')" />
+                </figure>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. PROJECTS (Blog index -> individual project post pages) -->
+          <section class="page" id="page-projects">
+            <!-- 3A. Projects Index -->
+            <div class="projects-overview active" id="projects-overview">
+              <header class="page-head">
+                <h1 class="ink">projects</h1>
+                <div class="sub-tabs project-filters" id="project-filters">
+                  <button class="project-filter ink active" type="button" data-project-tag="all">all</button>
+                  <button class="project-filter ink" type="button" data-project-tag="engineering">engineering</button>
+                  <button class="project-filter ink" type="button" data-project-tag="2d art">2d art</button>
+                  <button class="project-filter ink" type="button" data-project-tag="3d art">3d art</button>
+                  <button class="project-filter ink" type="button" data-project-tag="music">music</button>
+                  <button class="project-filter ink" type="button" data-project-tag="misc">misc</button>
+                </div>
+              </header>
+
+              <div class="project-index" id="project-index">
+                <article class="project-card" data-tags="misc">
+                  <button class="project-card-link" type="button" data-open-project="osage-bow">
+                    <div class="project-card-head">
+                      <span class="project-card-title-wrap">
+                        <span class="project-card-title ink">osage wood self bow</span>
+                        <span class="project-tags"><span class="project-tag ink">misc</span></span>
+                      </span>
+                      <span class="project-card-date ink">dec 2026</span>
+                    </div>
+                    <p class="project-card-excerpt ink">
+                      Hand-split stave chased down to a single growth ring and tillered slowly over winter break.
+                    </p>
+                  </button>
+                  <div class="post-media">
+                    <img src="assets/projects/osage%20wood%20self%20bow/sample-1.jpg" alt="Self bow stave" data-expand="image" onerror="this.classList.add('is-placeholder')" />
+                    <img src="assets/projects/osage%20wood%20self%20bow/sample-2.jpg" alt="Tiller check" data-expand="image" onerror="this.classList.add('is-placeholder')" />
+                  </div>
+                </article>
+
+                <article class="project-card" data-tags="misc,2d art">
+                  <button class="project-card-link" type="button" data-open-project="card-wallet">
+                    <div class="project-card-head">
+                      <span class="project-card-title-wrap">
+                        <span class="project-card-title ink">vegetable-tanned card wallet &amp; pressed wildflowers</span>
+                        <span class="project-tags"><span class="project-tag ink">misc</span><span class="project-tag ink">2d art</span></span>
+                      </span>
+                      <span class="project-card-date ink">aug 2026</span>
+                    </div>
+                    <p class="project-card-excerpt ink">
+                      Saddle-stitched with waxed linen thread, burnished edges, and late-summer pressed flowers.
+                    </p>
+                  </button>
+                  <div class="post-media">
+                    <img src="assets/projects/vegetable-tanned%20card%20wallet%20%26%20pressed%20wildflowers/sample-3.jpg" alt="Leatherwork" data-expand="image" onerror="this.classList.add('is-placeholder')" />
+                    <video src="assets/projects/vegetable-tanned%20card%20wallet%20%26%20pressed%20wildflowers/sample-clip.mp4" autoplay loop muted playsinline data-expand="video"></video>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- 3B. Individual Project Post Pages -->
+            <div class="project-detail" id="project-detail" hidden>
+              <button class="back-btn ink" id="projects-back" type="button">← back to projects</button>
+
+              <div id="project-pages">
+                <article class="project-page" data-project-id="osage-bow">
+                  <div class="project-page-head">
+                    <h1 class="ink">osage wood self bow</h1>
+                    <div class="project-tags">
+                      <span class="project-tag ink">misc</span>
+                    </div>
+                  </div>
+                  <div class="post-meta ink">december 2026</div>
+                  <p class="post-body ink">
+                    Hand-split stave chased down to a single growth ring and tillered slowly over winter break. Finished with raw linseed oil and a linen wrap handle.
+                  </p>
+                  <div class="post-media">
+                    <figure class="media-item">
+                      <img src="assets/projects/osage%20wood%20self%20bow/sample-1.jpg" alt="Self bow stave" data-expand="image" onerror="this.classList.add('is-placeholder')" />
+                      <figcaption class="caption ink">chasing the growth ring</figcaption>
+                    </figure>
+                    <figure class="media-item">
+                      <img src="assets/projects/osage%20wood%20self%20bow/sample-2.jpg" alt="Tiller check" data-expand="image" onerror="this.classList.add('is-placeholder')" />
+                      <figcaption class="caption ink">early floor tiller check</figcaption>
+                    </figure>
+                  </div>
+                </article>
+
+                <article class="project-page" data-project-id="card-wallet">
+                  <div class="project-page-head">
+                    <h1 class="ink">vegetable-tanned card wallet &amp; pressed wildflowers</h1>
+                    <div class="project-tags">
+                      <span class="project-tag ink">misc</span>
+                      <span class="project-tag ink">2d art</span>
+                    </div>
+                  </div>
+                  <div class="post-meta ink">august 2026</div>
+                  <p class="post-body ink">
+                    Saddle-stitched with waxed linen thread, burnished edges, and a batch of wildflowers pressed from a late-summer hike.
+                  </p>
+                  <div class="post-media">
+                    <figure class="media-item">
+                      <img src="assets/projects/vegetable-tanned%20card%20wallet%20%26%20pressed%20wildflowers/sample-3.jpg" alt="Leatherwork" data-expand="image" onerror="this.classList.add('is-placeholder')" />
+                      <figcaption class="caption ink">finished stitched edges</figcaption>
+                    </figure>
+                    <figure class="media-item">
+                      <video src="assets/projects/vegetable-tanned%20card%20wallet%20%26%20pressed%20wildflowers/sample-clip.mp4" autoplay loop muted playsinline data-expand="video"></video>
+                      <figcaption class="caption ink">process clip (click to expand)</figcaption>
+                    </figure>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. MAP (CSV-driven, clustered, custom icons, hover tooltip + click popup) -->
+          <section class="page page-map" id="page-map">
+            <div id="map-canvas"></div>
+          </section>
+
+          <!-- 5. MUSIC (Blank for now) -->
+          <section class="page" id="page-music">
+            <!-- intentionally left blank for now -->
+          </section>
+
+          <!-- 6. LISTS (Blank for now) -->
+          <section class="page" id="page-lists">
+            <!-- intentionally left blank for now -->
+          </section>
+
+          <!-- 7. ENGINEERING (PDFs rendered via PDF.js directly onto the paper background) -->
+          <section class="page" id="page-engineering">
+            <div class="eng-panel active" id="eng-resume">
+              <div class="eng-head">
+                <a class="eng-download ink" href="assets/engineering/resume.pdf" target="_blank" rel="noopener">open pdf ↗</a>
+              </div>
+              <div class="pdf-viewer" data-pdf="assets/engineering/resume.pdf"></div>
+            </div>
+            <div class="eng-panel" id="eng-portfolio">
+              <div class="eng-head">
+                <a class="eng-download ink" href="assets/engineering/portfolio.pdf" target="_blank" rel="noopener">open pdf ↗</a>
+              </div>
+              <div class="pdf-viewer" data-pdf="assets/engineering/portfolio.pdf"></div>
+            </div>
+            <div class="eng-panel" id="eng-cv">
+              <div class="eng-head">
+                <a class="eng-download ink" href="assets/engineering/cv.pdf" target="_blank" rel="noopener">open pdf ↗</a>
+              </div>
+              <div class="pdf-viewer" data-pdf="assets/engineering/cv.pdf"></div>
+            </div>
+          </section>
+
+          <!-- 8. EXTERNAL LINKS (Blank for now) -->
+          <section class="page" id="page-links">
+            <!-- intentionally left blank for now -->
+          </section>
+
+        </div>
+
+        <!-- IN-FRAME LIGHTBOX (expands photos & videos INSIDE the 120 film border) -->
+        <div class="frame-lightbox" id="frame-lightbox" hidden>
+          <button class="lightbox-close ink" id="lightbox-close" aria-label="Close expanded media">close ×</button>
+          <div class="lightbox-stage" id="lightbox-stage"></div>
+        </div>
+
+        <!-- Tiny Easter egg counter (home page bottom-left) -->
+        <div class="egg-counter ink" id="egg-counter" aria-label="Easter eggs found: 0 of 1">
+          <span class="egg-stars egg-stars-left" aria-hidden="true">✦</span>
+          <span class="egg-count-text" id="egg-count-text">0/1</span>
+          <span class="egg-stars egg-stars-right" aria-hidden="true">✦</span>
+        </div>
+      </div>
+
+      <!-- CTRL MAGNIFYING LOUPE (home page only, 4x, includes outer 120 border) -->
+      <div class="loupe" id="loupe" hidden aria-hidden="true">
+        <div class="loupe-stage" id="loupe-stage"></div>
+      </div>
+
+      <div class="rebate rebate-bottom" aria-hidden="true">
+        <span>▸ 12</span>
+        <span>12A</span>
+        <span>▸ 13</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- Libraries -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/latex.js@0.13.2/dist/latex.umd.cjs"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+
+  <script src="data/timeline.js?v=20"></script>
+  <script src="data/galleries.js?v=20"></script>
+  <script src="data/projects.js?v=22"></script>
+  <script src="app.js?v=22"></script>
+</body>
+</html>
