@@ -659,9 +659,18 @@ img.is-placeholder {
   flex: 1;
   min-height: 280px;
   border: none;
+  background: transparent;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-composite: intersect;
 }
 #map-canvas .leaflet-tile-pane {
-  filter: sepia(0.28) saturate(0.55) contrast(0.95) brightness(1.03);
+  filter: sepia(0.28) saturate(0.55) contrast(0.95) brightness(1.03) blur(0.8px);
 }
 
 /* Custom pin wrapper (uses custom PNG if found, neat ink dot fallback if missing) */
