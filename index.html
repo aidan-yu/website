@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
 
   <link rel="stylesheet" href="style.css?v=21" />
-  <link rel="stylesheet" href="style.css?v=39" />
+  <link rel="stylesheet" href="style.css?v=46" />
 </head>
 <body>
   <!-- Hidden SVG filter: tiny grain + 0.3px Gaussian blur for analog ink look -->
@@ -311,6 +311,15 @@
             <!-- intentionally left blank for now -->
           </section>
 
+          <!-- SECRET FRAMES (drag right past frame 1.) -->
+          <section class="page page-secret" id="page-secret-0">
+            <!-- intentionally left blank for now -->
+          </section>
+
+          <section class="page page-secret" id="page-secret-00">
+            <!-- intentionally left blank for now -->
+          </section>
+
         </div>
 
         <!-- IN-FRAME LIGHTBOX (expands photos & videos INSIDE the 120 film border) -->
@@ -319,13 +328,16 @@
           <div class="lightbox-stage" id="lightbox-stage"></div>
         </div>
 
-        <!-- Tiny Easter egg counter (home page bottom-left) -->
-        <div class="egg-counter ink" id="egg-counter" aria-label="Easter eggs found: 0 of 1">
+        <!-- Tiny Easter egg counter (bottom-left of home & secret frame pages) -->
+        <div class="egg-counter ink" id="egg-counter" aria-label="Easter eggs found: 0 of 2">
           <span class="egg-stars egg-stars-left" aria-hidden="true">✦</span>
-          <span class="egg-count-text" id="egg-count-text">0/1</span>
+          <span class="egg-count-text" id="egg-count-text">0/2</span>
           <span class="egg-stars egg-stars-right" aria-hidden="true">✦</span>
         </div>
       </div>
+
+      <!-- Invisible drag handle over top-left scanned film number (drag sideways to switch frames) -->
+      <div class="frame-scrub-zone" id="frame-scrub-zone" aria-label="Film frame number"></div>
 
       <!-- CTRL MAGNIFYING LOUPE (home page only, 4x, includes outer 120 border) -->
       <div class="loupe" id="loupe" hidden aria-hidden="true">
@@ -350,6 +362,6 @@
   <script src="data/timeline.js?v=20"></script>
   <script src="data/galleries.js?v=20"></script>
   <script src="data/projects.js?v=22"></script>
-  <script src="app.js?v=30"></script>
+  <script src="app.js?v=34"></script>
 </body>
 </html>

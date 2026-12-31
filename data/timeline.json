@@ -279,14 +279,6 @@
       "note": "",
       "items": [
         {
-          "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/IMG_2620.JPG",
-          "type": "image",
-          "orient": "portrait",
-          "date": "2026-11-27T20:00:56",
-          "alt": "IMG 2620",
-          "thumb": "assets/timeline-thumbs/IMG_2620_jpg.webp"
-        },
-        {
           "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/IMG_2602.JPG",
           "type": "image",
           "orient": "portrait",
@@ -317,14 +309,6 @@
           "date": "2026-11-22T14:04:48",
           "alt": "IMG 2305",
           "thumb": "assets/timeline-thumbs/IMG_2305_jpg.webp"
-        },
-        {
-          "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/IMG_8390.JPG",
-          "type": "image",
-          "orient": "landscape",
-          "date": "2026-11-22T08:52:50",
-          "alt": "IMG 8390",
-          "thumb": "assets/timeline-thumbs/IMG_8390_jpg.webp"
         },
         {
           "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/IMG_8453.JPG",
@@ -391,6 +375,13 @@
           "thumb": "assets/timeline-thumbs/2026-11-22-02_jpg.webp"
         },
         {
+          "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/2026-11-22-01.mp4",
+          "type": "video",
+          "orient": "landscape",
+          "date": "2026-11-22T00:00:00",
+          "alt": "2026 11 22 01"
+        },
+        {
           "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/IMG_2060.JPG",
           "type": "image",
           "orient": "portrait",
@@ -421,6 +412,14 @@
           "date": "2026-11-15T15:46:39",
           "alt": "IMG 2679",
           "thumb": "assets/timeline-thumbs/IMG_2679_jpg.webp"
+        },
+        {
+          "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/DSC00887.JPEG",
+          "type": "image",
+          "orient": "landscape",
+          "date": "2026-11-14T13:43:25",
+          "alt": "DSC00887",
+          "thumb": "assets/timeline-thumbs/DSC00887_jpeg.webp"
         },
         {
           "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/IMG_9214.JPG",
@@ -485,6 +484,22 @@
           "date": "2026-11-07T06:24:28",
           "alt": "IMG 8698",
           "thumb": "assets/timeline-thumbs/IMG_8698_jpg.webp"
+        },
+        {
+          "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/2026-11-07.JPG",
+          "type": "image",
+          "orient": "landscape",
+          "date": "2026-11-07T00:00:00",
+          "alt": "2026 11 07",
+          "thumb": "assets/timeline-thumbs/2026-11-07_jpg.webp"
+        },
+        {
+          "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/2026-11-01.JPG",
+          "type": "image",
+          "orient": "landscape",
+          "date": "2026-11-01T00:00:00",
+          "alt": "2026 11 01",
+          "thumb": "assets/timeline-thumbs/2026-11-01_jpg.webp"
         }
       ]
     },
@@ -494,6 +509,14 @@
       "heading": "october 2026",
       "note": "",
       "items": [
+        {
+          "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/202_1319_Original.JPG",
+          "type": "image",
+          "orient": "landscape",
+          "date": "2026-10-30T16:51:28",
+          "alt": "202 1319 Original",
+          "thumb": "assets/timeline-thumbs/202_1319_Original_jpg.webp"
+        },
         {
           "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/IMG_7904.JPG",
           "type": "image",
@@ -525,6 +548,14 @@
           "date": "2026-10-25T00:00:00",
           "alt": "2026 10 25 03",
           "thumb": "assets/timeline-thumbs/2026-10-25-03_jpg.webp"
+        },
+        {
+          "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/2026-10-25-02.JPG",
+          "type": "image",
+          "orient": "landscape",
+          "date": "2026-10-25T00:00:00",
+          "alt": "2026 10 25 02",
+          "thumb": "assets/timeline-thumbs/2026-10-25-02_jpg.webp"
         },
         {
           "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/2026-10-25-01.JPG",
@@ -582,6 +613,22 @@
           "thumb": "assets/timeline-thumbs/IMG_4973_jpg.webp"
         },
         {
+          "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/199_1169_Original.JPG",
+          "type": "image",
+          "orient": "landscape",
+          "date": "2026-10-11T10:49:47",
+          "alt": "199 1169 Original",
+          "thumb": "assets/timeline-thumbs/199_1169_Original_jpg.webp"
+        },
+        {
+          "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/199_1156_Original.JPG",
+          "type": "image",
+          "orient": "landscape",
+          "date": "2026-10-11T10:39:20",
+          "alt": "199 1156 Original",
+          "thumb": "assets/timeline-thumbs/199_1156_Original_jpg.webp"
+        },
+        {
           "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/IMG_4947.JPG",
           "type": "image",
           "orient": "landscape",
@@ -627,6 +674,14 @@
       "heading": "september 2026",
       "note": "",
       "items": [
+        {
+          "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/IMG_5405.JPG",
+          "type": "image",
+          "orient": "landscape",
+          "date": "2026-09-28T10:48:29",
+          "alt": "IMG 5405",
+          "thumb": "assets/timeline-thumbs/IMG_5405_jpg.webp"
+        },
         {
           "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/199_1033_Original.JPG",
           "type": "image",
@@ -976,12 +1031,67 @@
           "thumb": "assets/timeline-thumbs/101_0956_jpg.webp"
         },
         {
+          "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/2026-08-05-05.PNG",
+          "type": "image",
+          "orient": "portrait",
+          "date": "2026-08-05T00:00:00",
+          "alt": "2026 08 05 05",
+          "thumb": "assets/timeline-thumbs/2026-08-05-05_png.webp"
+        },
+        {
+          "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/2026-08-05-04.PNG",
+          "type": "image",
+          "orient": "portrait",
+          "date": "2026-08-05T00:00:00",
+          "alt": "2026 08 05 04",
+          "thumb": "assets/timeline-thumbs/2026-08-05-04_png.webp"
+        },
+        {
+          "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/2026-08-05-03.PNG",
+          "type": "image",
+          "orient": "portrait",
+          "date": "2026-08-05T00:00:00",
+          "alt": "2026 08 05 03",
+          "thumb": "assets/timeline-thumbs/2026-08-05-03_png.webp"
+        },
+        {
+          "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/2026-08-05-02.PNG",
+          "type": "image",
+          "orient": "portrait",
+          "date": "2026-08-05T00:00:00",
+          "alt": "2026 08 05 02",
+          "thumb": "assets/timeline-thumbs/2026-08-05-02_png.webp"
+        },
+        {
+          "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/2026-08-05-01.PNG",
+          "type": "image",
+          "orient": "portrait",
+          "date": "2026-08-05T00:00:00",
+          "alt": "2026 08 05 01",
+          "thumb": "assets/timeline-thumbs/2026-08-05-01_png.webp"
+        },
+        {
           "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/IMG_4804.JPG",
           "type": "image",
           "orient": "portrait",
           "date": "2026-08-04T17:35:47",
           "alt": "IMG 4804",
           "thumb": "assets/timeline-thumbs/IMG_4804_jpg.webp"
+        },
+        {
+          "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/2026-08-03-01.mp4",
+          "type": "video",
+          "orient": "landscape",
+          "date": "2026-08-03T00:00:00",
+          "alt": "2026 08 03 01"
+        },
+        {
+          "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/2026-08-02-01.jpg",
+          "type": "image",
+          "orient": "landscape",
+          "date": "2026-08-02T00:00:00",
+          "alt": "2026 08 02 01",
+          "thumb": "assets/timeline-thumbs/2026-08-02-01_jpg.webp"
         },
         {
           "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/IMG_4017.JPG",
@@ -1291,12 +1401,42 @@
           "thumb": "assets/timeline-thumbs/IMG_0646_jpg.webp"
         },
         {
+          "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/2026-07-19-02.mp4",
+          "type": "video",
+          "orient": "landscape",
+          "date": "2026-07-19T00:00:00",
+          "alt": "2026 07 19 02"
+        },
+        {
+          "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/2026-07-19-01.mp4",
+          "type": "video",
+          "orient": "portrait",
+          "date": "2026-07-19T00:00:00",
+          "alt": "2026 07 19 01"
+        },
+        {
           "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/IMG_0424.JPG",
           "type": "image",
           "orient": "portrait",
           "date": "2026-07-18T15:13:05",
           "alt": "IMG 0424",
           "thumb": "assets/timeline-thumbs/IMG_0424_jpg.webp"
+        },
+        {
+          "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/2026-07-18-03.JPG",
+          "type": "image",
+          "orient": "landscape",
+          "date": "2026-07-18T00:00:00",
+          "alt": "2026 07 18 03",
+          "thumb": "assets/timeline-thumbs/2026-07-18-03_jpg.webp"
+        },
+        {
+          "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/2026-07-18-02.JPG",
+          "type": "image",
+          "orient": "landscape",
+          "date": "2026-07-18T00:00:00",
+          "alt": "2026 07 18 02",
+          "thumb": "assets/timeline-thumbs/2026-07-18-02_jpg.webp"
         },
         {
           "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/2026-07-18-01.JPG",
@@ -1339,11 +1479,27 @@
           "thumb": "assets/timeline-thumbs/192_0457_Original_jpg.webp"
         },
         {
+          "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/2026-07-13-02.jpg",
+          "type": "image",
+          "orient": "landscape",
+          "date": "2026-07-13T00:00:00",
+          "alt": "2026 07 13 02",
+          "thumb": "assets/timeline-thumbs/2026-07-13-02_jpg.webp"
+        },
+        {
           "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/2026-07-13-01.mp4",
           "type": "video",
           "orient": "portrait",
           "date": "2026-07-13T00:00:00",
           "alt": "2026 07 13 01"
+        },
+        {
+          "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/2026-07-13-01.jpg",
+          "type": "image",
+          "orient": "landscape",
+          "date": "2026-07-13T00:00:00",
+          "alt": "2026 07 13 01",
+          "thumb": "assets/timeline-thumbs/2026-07-13-01_jpg.webp"
         },
         {
           "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/IMG_9004.JPG",
@@ -1443,6 +1599,13 @@
           "alt": "2026 07 11 01"
         },
         {
+          "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/2026-07-04-01.mp4",
+          "type": "video",
+          "orient": "landscape",
+          "date": "2026-07-04T00:00:00",
+          "alt": "2026 07 04 01"
+        },
+        {
           "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/IMG_7781.JPG",
           "type": "image",
           "orient": "portrait",
@@ -1473,6 +1636,13 @@
           "date": "2026-07-03T00:00:00",
           "alt": "2026 07 03 01",
           "thumb": "assets/timeline-thumbs/2026-07-03-01_jpg.webp"
+        },
+        {
+          "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/2026-07-01-01.mp4",
+          "type": "video",
+          "orient": "landscape",
+          "date": "2026-07-01T00:00:00",
+          "alt": "2026 07 01 01"
         }
       ]
     },
@@ -1515,6 +1685,14 @@
           "thumb": "assets/timeline-thumbs/IMG_0880_jpg.webp"
         },
         {
+          "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/186_0191_Original.JPG",
+          "type": "image",
+          "orient": "landscape",
+          "date": "2026-06-28T15:09:55",
+          "alt": "186 0191 Original",
+          "thumb": "assets/timeline-thumbs/186_0191_Original_jpg.webp"
+        },
+        {
           "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/2026-06-28-03.mp4",
           "type": "video",
           "orient": "landscape",
@@ -1534,6 +1712,14 @@
           "orient": "landscape",
           "date": "2026-06-28T00:00:00",
           "alt": "2026 06 28 01"
+        },
+        {
+          "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/2026-06-28-01.jpg",
+          "type": "image",
+          "orient": "landscape",
+          "date": "2026-06-28T00:00:00",
+          "alt": "2026 06 28 01",
+          "thumb": "assets/timeline-thumbs/2026-06-28-01_jpg.webp"
         },
         {
           "src": "https://pub-3cf5d2c9a8e143b59a02296d30ce8c37.r2.dev/timeline/186_0035_Original.JPG",

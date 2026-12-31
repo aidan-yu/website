@@ -1,7 +1,9 @@
 :root {
-  /* Frame proportions matching assets/120border3.webp (5764 x 4300; ~3:2 inner opening) */
+  /* Frame proportions matching assets/1.webp (5764 x 4300; ~3:2 inner opening) */
   --frame-ratio: 5764 / 4300;
   --frame-height: 84vh;
+  --frame-border-image: url("assets/1.webp");
+  --frame-filled-image: url("assets/1filled.webp");
 
   /* Static paper background photo */
   --paper-color: #ffffff;
@@ -47,6 +49,19 @@ html, body {
   font-size: var(--size-code);
 }
 
+/* Global subtle analog film grain across the whole viewport, including the dark frame border */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.2' intercept='-0.6'/%3E%3CfeFuncG type='linear' slope='2.2' intercept='-0.6'/%3E%3CfeFuncB type='linear' slope='2.2' intercept='-0.6'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
 /* Analog ink treatment: lifted black + multiply + 0.3px blur + subtle grain */
 .ink {
   color: var(--ink);
@@ -76,21 +91,38 @@ html, body {
   position: relative;
 }
 
-/* Scanned 120 film border overlay (assets/120border3.webp) */
+/* Scanned 120 film border overlay (dynamically swaps assets/<frame>.webp per page) */
 .film-frame::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: url("assets/120border3.webp") center / 100% 100% no-repeat;
+  background: var(--frame-border-image) center / 100% 100% no-repeat;
   pointer-events: none;
   z-index: 20;
   filter: drop-shadow(0 18px 46px rgba(20, 18, 15, 0.14));
 }
 
-/* Hide synthetic HTML rebate text since 120border3.webp includes real film markings */
+/* Drag sideways over the top-left scanned frame number to scrub between pages */
+.frame-scrub-zone {
+  position: absolute;
+  top: 0.8%;
+  left: 2.5%;
+  width: 13%;
+  height: 6.6%;
+  z-index: 25;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.frame-scrub-zone.is-dragging {
+  cursor: grabbing;
+}
+
+/* Hide synthetic HTML rebate text since scanned film frames include real markings */
 .rebate { display: none; }
 
-/* Interior Window tucked slightly beneath the solid black edge of 120border3.webp */
+/* Interior Window tucked slightly beneath the solid black edge of the film border */
 .frame-inner {
   position: absolute;
   top: 7.4%;
@@ -879,7 +911,7 @@ img.is-placeholder {
   right: -2.52%;
   bottom: -8.81%;
   left: -2.41%;
-  background: url("assets/120borderfilled.webp") center / 100% 100% no-repeat;
+  background: var(--frame-filled-image) center / 100% 100% no-repeat;
   pointer-events: none;
   z-index: 0;
 }
@@ -980,12 +1012,13 @@ img.is-placeholder {
 .loupe-border-clone {
   position: absolute;
   inset: 0;
-  background: url("assets/120border3.webp") center / 100% 100% no-repeat;
+  background-image: var(--frame-border-image);
+  background-repeat: no-repeat;
   pointer-events: none;
   z-index: 20;
 }
 
-/* Tiny Easter egg counter (bottom-left of home page) */
+/* Tiny Easter egg counter (bottom-left of every page) */
 .egg-counter {
   position: absolute;
   left: 23px;
@@ -1001,9 +1034,6 @@ img.is-placeholder {
   user-select: none;
   cursor: default;
   transition: opacity 0.2s ease, transform 0.2s ease;
-}
-.frame-inner:not(:has(.page-home.active)) .egg-counter {
-  display: none;
 }
 .egg-stars {
   display: none;

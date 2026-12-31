@@ -7,15 +7,67 @@ let mapInstance = null;
 let cvLoaded = false;
 
 /* =========================================================
-   1. PAGE NAVIGATION
+   1. PAGE NAVIGATION + NUMBERED 120 FILM FRAMES
    ========================================================= */
+const FRAME_ORDER = [
+  { key: "00", page: "secret-00",   frame: "00", secret: true },
+  { key: "0",  page: "secret-0",    frame: "0",  secret: true },
+  { key: "1",  page: "home",        frame: "01" },
+  { key: "2",  page: "album",       frame: "02" },
+  { key: "3",  page: "projects",    frame: "03" },
+  { key: "4",  page: "map",         frame: "04" },
+  { key: "5",  page: "engineering", frame: "05" },
+  { key: "6",  page: "lists",       frame: "06" },
+  { key: "7",  page: "links",       frame: "07" },
+  { key: "8",  page: "about",       frame: "08" },
+];
+
+const FRAME_BY_PAGE = Object.fromEntries(FRAME_ORDER.map((entry, idx) => [entry.page, { ...entry, idx }]));
+const preloadedFrames = new Set();
+let currentFrameIdx = FRAME_BY_PAGE.home.idx;
+
+function preloadFrameAsset(key, includeFilled = false) {
+  const urls = [`assets/${key}.webp`];
+  if (includeFilled) urls.push(`assets/${key}filled.webp`);
+  urls.forEach((url) => {
+    if (preloadedFrames.has(url)) return;
+    preloadedFrames.add(url);
+    const img = new Image();
+    img.src = url;
+    if (img.decode) img.decode().catch(() => {});
+  });
+}
+
+function setFrameAsset(frameKey, preloadFilled = true) {
+  const rootStyle = document.documentElement.style;
+  rootStyle.setProperty("--frame-border-image", `url("assets/${frameKey}.webp")`);
+  rootStyle.setProperty("--frame-filled-image", `url("assets/${frameKey}filled.webp")`);
+  if (preloadFilled) preloadFrameAsset(frameKey, true);
+}
+
+// Quietly preload frame borders so sideways scrubbing swaps instantly
+setTimeout(() => {
+  FRAME_ORDER.forEach((entry) => preloadFrameAsset(entry.key, false));
+}, 300);
+
 function openPage(pageId, frameNum) {
   closeLightbox();
   pages.forEach((p) => p.classList.toggle("active", p.id === `page-${pageId}`));
   navLinks.forEach((b) => b.classList.toggle("active", b.dataset.page === pageId));
 
+  const frameEntry = FRAME_BY_PAGE[pageId];
+  if (frameEntry) {
+    currentFrameIdx = frameEntry.idx;
+    setFrameAsset(frameEntry.key);
+    if (frameEntry.secret && typeof discoverEgg === "function") {
+      discoverEgg("secret-frames");
+    }
+  }
+
   if (frameNum) {
     frameLabel.textContent = `${frameNum} · ${pageId.toUpperCase()}`;
+  } else if (frameEntry) {
+    frameLabel.textContent = `${frameEntry.frame} · ${pageId.toUpperCase()}`;
   }
 
   viewport.scrollTop = 0;
@@ -24,13 +76,65 @@ function openPage(pageId, frameNum) {
   if (pageId === "engineering") renderActiveEngPdf();
   if (pageId === "album") updateMonthOutline();
   if (pageId === "projects") showProjectsOverview();
-  if (pageId !== "home" && pageId !== "album" && pageId !== "projects") hideLoupe();
+  if (pageId !== "home" && pageId !== "album" && pageId !== "projects" && pageId !== "secret-0" && pageId !== "secret-00") hideLoupe();
   else loupeReady = false;
 }
 
 navLinks.forEach((btn) => {
   btn.addEventListener("click", () => openPage(btn.dataset.page, btn.dataset.frame));
 });
+
+// Sideways click-and-drag scrubbing on the top-left scanned film frame number
+const frameScrubZone = document.getElementById("frame-scrub-zone");
+if (frameScrubZone) {
+  let scrubbing = false;
+  let startX = 0;
+  let startIdx = 0;
+  let previewIdx = 0;
+
+  const endScrub = (e) => {
+    if (!scrubbing) return;
+    scrubbing = false;
+    frameScrubZone.classList.remove("is-dragging");
+    if (e && frameScrubZone.hasPointerCapture && frameScrubZone.hasPointerCapture(e.pointerId)) {
+      frameScrubZone.releasePointerCapture(e.pointerId);
+    }
+    if (previewIdx !== startIdx) {
+      const target = FRAME_ORDER[previewIdx];
+      openPage(target.page, target.frame);
+    }
+  };
+
+  frameScrubZone.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0 && e.pointerType === "mouse") return;
+    e.preventDefault();
+    scrubbing = true;
+    startX = e.clientX;
+    startIdx = currentFrameIdx;
+    previewIdx = currentFrameIdx;
+    frameScrubZone.classList.add("is-dragging");
+    if (frameScrubZone.setPointerCapture) frameScrubZone.setPointerCapture(e.pointerId);
+  });
+
+  frameScrubZone.addEventListener("pointermove", (e) => {
+    if (!scrubbing) return;
+    const dx = e.clientX - startX;
+    const frameW = frameScrubZone.closest(".film-frame")?.getBoundingClientRect().width || 900;
+    const stepPx = Math.max(8, Math.min(14, frameW * 0.014));
+    // Drag left -> next frame (1 -> 2 -> ... -> 8); drag right past 1 -> secret 0 -> 00
+    const nextIdx = Math.max(0, Math.min(FRAME_ORDER.length - 1, startIdx + Math.round(-dx / stepPx)));
+    if (nextIdx !== previewIdx) {
+      previewIdx = nextIdx;
+      const target = FRAME_ORDER[nextIdx];
+      // Swap only the film border while dragging; load the full page on release
+      setFrameAsset(target.key, false);
+      if (frameLabel) frameLabel.textContent = `${target.frame} · ${target.page.toUpperCase()}`;
+    }
+  });
+
+  frameScrubZone.addEventListener("pointerup", endScrub);
+  frameScrubZone.addEventListener("pointercancel", endScrub);
+}
 
 /* =========================================================
    2. PHOTO ALBUM: TIMELINE + GOOGLE-DOCS OUTLINE + GALLERIES
@@ -1019,9 +1123,9 @@ async function renderPdfInto(container, url) {
 }
 
 /* =========================================================
-   7. EASTER EGGS (Home page Ctrl 4x loupe + 0/1 counter)
+   7. EASTER EGGS (Ctrl 4x loupe + secret frames 0 / 00)
    ========================================================= */
-const EGG_IDS = ["loupe"];
+const EGG_IDS = ["loupe", "secret-frames"];
 const EGG_STORAGE_KEY = "archive_found_eggs";
 const eggCounter = document.getElementById("egg-counter");
 const eggCountText = document.getElementById("egg-count-text");
@@ -1084,6 +1188,7 @@ let lastClientX = 0;
 let lastClientY = 0;
 
 let loupeVideoLinks = [];
+let loupeBorderClone = null;
 let loupeRaf = 0;
 
 function isLoupeAllowed() {
@@ -1091,7 +1196,9 @@ function isLoupeAllowed() {
   return (
     document.getElementById("page-home")?.classList.contains("active") ||
     document.getElementById("page-album")?.classList.contains("active") ||
-    document.getElementById("page-projects")?.classList.contains("active")
+    document.getElementById("page-projects")?.classList.contains("active") ||
+    document.getElementById("page-secret-0")?.classList.contains("active") ||
+    document.getElementById("page-secret-00")?.classList.contains("active")
   );
 }
 
@@ -1165,9 +1272,11 @@ function buildLoupeClone() {
   }
   loupeStage.appendChild(innerClone);
 
-  const borderClone = document.createElement("div");
-  borderClone.className = "loupe-border-clone";
-  loupeStage.appendChild(borderClone);
+  if (!loupeBorderClone) {
+    loupeBorderClone = document.createElement("div");
+    loupeBorderClone.className = "loupe-border-clone";
+    loupe.appendChild(loupeBorderClone);
+  }
 
   // Ensure #loupe has a live layout box before setting scrollTop
   loupe.hidden = false;
@@ -1207,6 +1316,10 @@ function positionLoupe() {
   loupe.style.top = `${y - LOUPE_RADIUS}px`;
   loupeStage.style.transform =
     `translate(${LOUPE_RADIUS - x * LOUPE_ZOOM}px, ${LOUPE_RADIUS - y * LOUPE_ZOOM}px) scale(${LOUPE_ZOOM})`;
+  if (loupeBorderClone) {
+    loupeBorderClone.style.backgroundSize = `${rect.width * LOUPE_ZOOM}px ${rect.height * LOUPE_ZOOM}px`;
+    loupeBorderClone.style.backgroundPosition = `${LOUPE_RADIUS - x * LOUPE_ZOOM}px ${LOUPE_RADIUS - y * LOUPE_ZOOM}px`;
+  }
 
   if (loupeVideoLinks.length && !loupeRaf) {
     loupeRaf = requestAnimationFrame(drawLoupeVideos);
