@@ -823,16 +823,32 @@ if (projectsBackBtn) {
 /* =========================================================
    4. MAP: CSV PINS + CLUSTERING + CUSTOM ASSETS + HOVER/CLICK
    ========================================================= */
-const FALLBACK_MAP_CSV = `title,short_desc,description,lat,lng,icon,photos
-Dorm Window Desk,where the watercolor started,Painted the top hutch here on a rainy Sunday afternoon.,33.4255,-111.9400,camera,assets/map/desk-hutch.jpg
-Pine Ridge Trail,windy sunset walk,Shot half a roll of 120 as the fog rolled in over the ridge.,35.1983,-111.6513,tree,assets/map/sample-1.jpg|assets/map/sample-2.jpg
-Corner Coffee Shop,good window light,Sat in the back booth reading and sketching for three hours.,33.4152,-111.9093,coffee,assets/map/sample-3.jpg`;
+const FALLBACK_MAP_CSV = `title,rating,short_desc,description,lat,lng,icon,photos
+Dorm Window Desk,6,where the watercolor started,Painted the top hutch here on a rainy Sunday afternoon.,33.4255,-111.9400,camera,assets/map/desk-hutch.jpg
+Pine Ridge Trail,9,windy sunset walk,Shot half a roll of 120 as the fog rolled in over the ridge.,35.1983,-111.6513,tree,assets/map/sample-1.jpg|assets/map/sample-2.jpg
+Corner Coffee Shop,3,good window light,Sat in the back booth reading and sketching for three hours.,33.4152,-111.9093,coffee,assets/map/sample-3.jpg`;
 
-function makePinIcon(iconName) {
+function parseRating(val) {
+  const num = parseFloat(val);
+  if (Number.isNaN(num)) return null;
+  return Math.min(10, Math.max(1, num));
+}
+
+function ratingColor(rating) {
+  if (rating == null) return "";
+  const t = (rating - 1) / 9; // 1 -> green (138), 5.5 -> blue (207), 10 -> purple (276)
+  const hue = Math.round(138 + t * (276 - 138));
+  return `hsl(${hue}, 38%, 47%)`;
+}
+
+function makePinIcon(iconName, rating) {
   const safeName = (iconName || "").trim();
+  const color = ratingColor(rating);
+  const bgStyle = color ? ` style="background:${color}"` : "";
+  const dataColor = color ? ` data-color="${color}"` : "";
   const html = safeName
-    ? `<div class="custom-pin"><img src="assets/map/${safeName}.png" alt="" onerror="if (!this.dataset.retried) { this.dataset.retried = '1'; this.src = 'assets/pins/${safeName}.png'; } else { this.parentElement.classList.add('is-fallback'); this.remove(); }" /></div>`
-    : `<div class="custom-pin is-fallback"></div>`;
+    ? `<div class="custom-pin"${dataColor}><img src="assets/map/${safeName}.png" alt="" onerror="if (!this.dataset.retried) { this.dataset.retried = '1'; this.src = 'assets/pins/${safeName}.png'; } else { const p = this.parentElement; p.classList.add('is-fallback'); if (p.dataset.color) p.style.background = p.dataset.color; this.remove(); }" /></div>`
+    : `<div class="custom-pin is-fallback"${bgStyle}></div>`;
 
   return L.divIcon({
     html,
@@ -857,23 +873,14 @@ async function initMap() {
 
   mapInstance = L.map("map-canvas", { zoomControl: false }).setView([34.2, -111.8], 6);
 
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=cb1_5vh9_1_c847874613f9afd1493359cc", {
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png?key=cb1_5vh9_1_c847874613f9afd1493359cc", {
     attribution: "&copy; OpenStreetMap &copy; CARTO",
     subdomains: "abcd",
     maxZoom: 19
   }).addTo(mapInstance);
 
-  // Consolidates dense pins cleanly when zooming out
-  const clusters = L.markerClusterGroup({
-    showCoverageOnHover: false,
-    maxClusterRadius: 42,
-    iconCreateFunction: (cluster) =>
-      L.divIcon({
-        html: `<div class="pin-cluster">${cluster.getChildCount()}</div>`,
-        className: "",
-        iconSize: [28, 28]
-      })
-  });
+  // Keep pins unclustered so overlapping dots show true geographic spread
+  const clusters = L.layerGroup();
 
   let csvText = FALLBACK_MAP_CSV;
   for (const csvPath of ["data/map-pins.csv", "data/map.csv"]) {
@@ -899,9 +906,14 @@ async function initMap() {
     const lng = parseFloat(row.lng);
     if (Number.isNaN(lat) || Number.isNaN(lng)) return;
 
-    const marker = L.marker([lat, lng], { icon: makePinIcon(row.icon) });
+    const rating = parseRating(row.rating);
+    const marker = L.marker([lat, lng], { icon: makePinIcon(row.icon, rating) });
 
-    // Click: place name, full description, and expandable photos (pipe-separated in CSV)
+    // Click: place name, rating, full description, and expandable photos (pipe-separated in CSV)
+    const rawRating = (row.rating || "").trim();
+    const ratingHtml = rating != null
+      ? `<span class="map-popup-rating ink">${escapeHtml(rawRating)}</span>`
+      : "";
     const photoUrls = (row.photos || "").split("|").map((s) => s.trim()).filter(Boolean);
     const photosHtml = photoUrls.length
       ? `<div class="map-popup-photos">${photoUrls
@@ -911,8 +923,11 @@ async function initMap() {
 
     marker.bindPopup(
       `<div class="map-popup">
-         <strong>${escapeHtml(row.title)}</strong>
-         <div>${escapeHtml(row.description || row.short_desc)}</div>
+         <div class="map-popup-head">
+           <strong class="ink">${escapeHtml(row.title)}</strong>
+           ${ratingHtml}
+         </div>
+         <div class="ink">${escapeHtml(row.description || row.short_desc)}</div>
          ${photosHtml}
        </div>`,
       { maxWidth: 240 }
