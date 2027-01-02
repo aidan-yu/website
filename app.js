@@ -992,7 +992,7 @@ async function initMap() {
     zoomControl: false,
     zoomSnap: 0.25,
     zoomDelta: 0.5,
-    wheelPxPerZoomLevel: 120,
+    wheelPxPerZoomLevel: 60,
     wheelDebounceTime: 20,
   }).setView([34.2, -111.8], 6);
   mapInstance.attributionControl.setPrefix(false);
@@ -1031,7 +1031,10 @@ async function initMap() {
     if (Number.isNaN(lat) || Number.isNaN(lng)) return;
 
     const rating = parseRating(row.rating);
-    const marker = L.marker([lat, lng], { icon: makePinIcon(row.icon, rating) });
+    const marker = L.marker([lat, lng], {
+      icon: makePinIcon(row.icon, rating),
+      zIndexOffset: Math.round((rating ?? 0) * 1000),
+    });
 
     // Click: place name, rating, full description, and expandable photos (pipe-separated in CSV)
     const rawRating = (row.rating || "").trim();
