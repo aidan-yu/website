@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
 
   <link rel="stylesheet" href="style.css?v=21" />
-  <link rel="stylesheet" href="style.css?v=46" />
+  <link rel="stylesheet" href="style.css?v=56" />
 </head>
 <body>
   <!-- Hidden SVG filter: tiny grain + 0.3px Gaussian blur for analog ink look -->
@@ -329,11 +329,25 @@
         </div>
 
         <!-- Tiny Easter egg counter (bottom-left of home & secret frame pages) -->
-        <div class="egg-counter ink" id="egg-counter" aria-label="Easter eggs found: 0 of 2">
+        <div class="egg-counter ink" id="egg-counter" aria-label="Easter eggs found: 0 of 3">
           <span class="egg-stars egg-stars-left" aria-hidden="true">✦</span>
-          <span class="egg-count-text" id="egg-count-text">0/2</span>
+          <span class="egg-count-text" id="egg-count-text">0/3</span>
           <span class="egg-stars egg-stars-right" aria-hidden="true">✦</span>
         </div>
+      </div>
+
+      <!-- Pre-decoded cropped frame number overlays (opacity swap = instant scrubbing) -->
+      <div class="frame-numbers" id="frame-numbers" aria-hidden="true">
+        <img class="frame-num-layer" data-frame-key="00" src="assets/frame/00.webp" alt="" decoding="async" />
+        <img class="frame-num-layer" data-frame-key="0" src="assets/frame/0.webp" alt="" decoding="async" />
+        <img class="frame-num-layer is-active" data-frame-key="1" src="assets/frame/1.webp" alt="" decoding="async" />
+        <img class="frame-num-layer" data-frame-key="2" src="assets/frame/2.webp" alt="" decoding="async" />
+        <img class="frame-num-layer" data-frame-key="3" src="assets/frame/3.webp" alt="" decoding="async" />
+        <img class="frame-num-layer" data-frame-key="4" src="assets/frame/4.webp" alt="" decoding="async" />
+        <img class="frame-num-layer" data-frame-key="5" src="assets/frame/5.webp" alt="" decoding="async" />
+        <img class="frame-num-layer" data-frame-key="6" src="assets/frame/6.webp" alt="" decoding="async" />
+        <img class="frame-num-layer" data-frame-key="7" src="assets/frame/7.webp" alt="" decoding="async" />
+        <img class="frame-num-layer" data-frame-key="8" src="assets/frame/8.webp" alt="" decoding="async" />
       </div>
 
       <!-- Invisible drag handle over top-left scanned film number (drag sideways to switch frames) -->
@@ -362,6 +376,6 @@
   <script src="data/timeline.js?v=20"></script>
   <script src="data/galleries.js?v=20"></script>
   <script src="data/projects.js?v=22"></script>
-  <script src="app.js?v=34"></script>
+  <script src="app.js?v=43"></script>
 </body>
 </html>

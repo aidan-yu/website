@@ -10,8 +10,8 @@ let cvLoaded = false;
    1. PAGE NAVIGATION + NUMBERED 120 FILM FRAMES
    ========================================================= */
 const FRAME_ORDER = [
-  { key: "00", page: "secret-00",   frame: "00", secret: true },
-  { key: "0",  page: "secret-0",    frame: "0",  secret: true },
+  { key: "00", page: "secret-00",   frame: "00", eggId: "secret-00" },
+  { key: "0",  page: "secret-0",    frame: "0",  eggId: "secret-0" },
   { key: "1",  page: "home",        frame: "01" },
   { key: "2",  page: "album",       frame: "02" },
   { key: "3",  page: "projects",    frame: "03" },
@@ -23,32 +23,25 @@ const FRAME_ORDER = [
 ];
 
 const FRAME_BY_PAGE = Object.fromEntries(FRAME_ORDER.map((entry, idx) => [entry.page, { ...entry, idx }]));
-const preloadedFrames = new Set();
+const NUM_CROP = { left: 0.052394, top: 0.036977, width: 0.034178, height: 0.033721 };
+const frameNumLayers = new Map(
+  Array.from(document.querySelectorAll(".frame-num-layer")).map((img) => [img.dataset.frameKey, img])
+);
 let currentFrameIdx = FRAME_BY_PAGE.home.idx;
+let currentFrameKey = "1";
 
-function preloadFrameAsset(key, includeFilled = false) {
-  const urls = [`assets/${key}.webp`];
-  if (includeFilled) urls.push(`assets/${key}filled.webp`);
-  urls.forEach((url) => {
-    if (preloadedFrames.has(url)) return;
-    preloadedFrames.add(url);
-    const img = new Image();
-    img.src = url;
-    if (img.decode) img.decode().catch(() => {});
-  });
+function syncLoupeNumberImage() {
+  if (!loupeBorderClone) return;
+  loupeBorderClone.style.backgroundImage = `url("assets/frame/${currentFrameKey}.webp"), url("assets/frame/blankframe.webp")`;
 }
 
-function setFrameAsset(frameKey, preloadFilled = true) {
-  const rootStyle = document.documentElement.style;
-  rootStyle.setProperty("--frame-border-image", `url("assets/${frameKey}.webp")`);
-  rootStyle.setProperty("--frame-filled-image", `url("assets/${frameKey}filled.webp")`);
-  if (preloadFilled) preloadFrameAsset(frameKey, true);
+function setFrameNumber(frameKey) {
+  if (frameKey === currentFrameKey) return;
+  frameNumLayers.get(currentFrameKey)?.classList.remove("is-active");
+  frameNumLayers.get(frameKey)?.classList.add("is-active");
+  currentFrameKey = frameKey;
+  syncLoupeNumberImage();
 }
-
-// Quietly preload frame borders so sideways scrubbing swaps instantly
-setTimeout(() => {
-  FRAME_ORDER.forEach((entry) => preloadFrameAsset(entry.key, false));
-}, 300);
 
 function openPage(pageId, frameNum) {
   closeLightbox();
@@ -58,9 +51,9 @@ function openPage(pageId, frameNum) {
   const frameEntry = FRAME_BY_PAGE[pageId];
   if (frameEntry) {
     currentFrameIdx = frameEntry.idx;
-    setFrameAsset(frameEntry.key);
-    if (frameEntry.secret && typeof discoverEgg === "function") {
-      discoverEgg("secret-frames");
+    setFrameNumber(frameEntry.key);
+    if (frameEntry.eggId && typeof discoverEgg === "function") {
+      discoverEgg(frameEntry.eggId);
     }
   }
 
@@ -126,8 +119,8 @@ if (frameScrubZone) {
     if (nextIdx !== previewIdx) {
       previewIdx = nextIdx;
       const target = FRAME_ORDER[nextIdx];
-      // Swap only the film border while dragging; load the full page on release
-      setFrameAsset(target.key, false);
+      // Swap only the number overlay while dragging; load the full page on release
+      setFrameNumber(target.key);
       if (frameLabel) frameLabel.textContent = `${target.frame} · ${target.page.toUpperCase()}`;
     }
   });
@@ -938,28 +931,48 @@ function parseRating(val) {
   return Math.min(10, Math.max(1, num));
 }
 
-function ratingColor(rating) {
-  if (rating == null) return "";
-  const t = (rating - 1) / 9; // 1 -> green (138), 5.5 -> blue (207), 10 -> purple (276)
-  const hue = Math.round(138 + t * (276 - 138));
-  return `hsl(${hue}, 38%, 47%)`;
+const RATING_STOPS = [
+  { r: 1,   h: 126, s: 24, l: 50, a: 0.24 }, // muted, translucent green
+  { r: 5.5, h: 140, s: 34, l: 50, a: 0.36 }, // mostly green below 6
+  { r: 6,   h: 154, s: 40, l: 49, a: 0.40 }, // green starting to shift toward blue
+  { r: 7.5, h: 215, s: 56, l: 49, a: 0.54 }, // solidly blue
+  { r: 9,   h: 274, s: 64, l: 49, a: 0.66 }, // solidly purple
+  { r: 10,  h: 328, s: 72, l: 50, a: 0.78 }, // vivid pink
+];
+
+function ratingStyle(rating) {
+  if (rating == null) return null;
+  for (let i = 0; i < RATING_STOPS.length - 1; i++) {
+    const a = RATING_STOPS[i];
+    const b = RATING_STOPS[i + 1];
+    if (rating <= b.r) {
+      const t = (rating - a.r) / (b.r - a.r);
+      const h = Math.round(a.h + t * (b.h - a.h));
+      const s = Math.round(a.s + t * (b.s - a.s));
+      const l = Math.round(a.l + t * (b.l - a.l));
+      const alpha = (a.a + t * (b.a - a.a)).toFixed(2);
+      return { color: `hsl(${h}, ${s}%, ${l}%)`, opacity: alpha };
+    }
+  }
+  const last = RATING_STOPS[RATING_STOPS.length - 1];
+  return { color: `hsl(${last.h}, ${last.s}%, ${last.l}%)`, opacity: last.a.toFixed(2) };
 }
 
 function makePinIcon(iconName, rating) {
   const safeName = (iconName || "").trim();
-  const color = ratingColor(rating);
-  const bgStyle = color ? ` style="background:${color}"` : "";
-  const dataColor = color ? ` data-color="${color}"` : "";
+  const rs = ratingStyle(rating);
+  const inlineStyle = rs ? ` style="background:${rs.color};opacity:${rs.opacity}"` : "";
+  const dataAttrs = rs ? ` data-color="${rs.color}" data-opacity="${rs.opacity}"` : "";
   const html = safeName
-    ? `<div class="custom-pin"${dataColor}><img src="assets/map/${safeName}.png" alt="" onerror="if (!this.dataset.retried) { this.dataset.retried = '1'; this.src = 'assets/pins/${safeName}.png'; } else { const p = this.parentElement; p.classList.add('is-fallback'); if (p.dataset.color) p.style.background = p.dataset.color; this.remove(); }" /></div>`
-    : `<div class="custom-pin is-fallback"${bgStyle}></div>`;
+    ? `<div class="custom-pin"${dataAttrs}><img src="assets/map/${safeName}.png" alt="" onerror="if (!this.dataset.retried) { this.dataset.retried = '1'; this.src = 'assets/pins/${safeName}.png'; } else { const p = this.parentElement; p.classList.add('is-fallback'); if (p.dataset.color) p.style.background = p.dataset.color; if (p.dataset.opacity) p.style.opacity = p.dataset.opacity; this.remove(); }" /></div>`
+    : `<div class="custom-pin is-fallback"${inlineStyle}></div>`;
 
   return L.divIcon({
     html,
     className: "",
     iconSize: [24, 24],
     iconAnchor: [12, 12],
-    popupAnchor: [0, -10]
+    popupAnchor: [0, -6]
   });
 }
 
@@ -975,7 +988,14 @@ async function initMap() {
     return;
   }
 
-  mapInstance = L.map("map-canvas", { zoomControl: false }).setView([34.2, -111.8], 6);
+  mapInstance = L.map("map-canvas", {
+    zoomControl: false,
+    zoomSnap: 0.25,
+    zoomDelta: 0.5,
+    wheelPxPerZoomLevel: 120,
+    wheelDebounceTime: 20,
+  }).setView([34.2, -111.8], 6);
+  mapInstance.attributionControl.setPrefix(false);
 
   L.tileLayer("https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png?key=cb1_5vh9_1_c847874613f9afd1493359cc", {
     attribution: "&copy; OpenStreetMap &copy; CARTO",
@@ -1123,9 +1143,9 @@ async function renderPdfInto(container, url) {
 }
 
 /* =========================================================
-   7. EASTER EGGS (Ctrl 4x loupe + secret frames 0 / 00)
+   7. EASTER EGGS (Ctrl 4x loupe + secret frame 0 + secret frame 00)
    ========================================================= */
-const EGG_IDS = ["loupe", "secret-frames"];
+const EGG_IDS = ["loupe", "secret-0", "secret-00"];
 const EGG_STORAGE_KEY = "archive_found_eggs";
 const eggCounter = document.getElementById("egg-counter");
 const eggCountText = document.getElementById("egg-count-text");
@@ -1277,6 +1297,7 @@ function buildLoupeClone() {
     loupeBorderClone.className = "loupe-border-clone";
     loupe.appendChild(loupeBorderClone);
   }
+  syncLoupeNumberImage();
 
   // Ensure #loupe has a live layout box before setting scrollTop
   loupe.hidden = false;
@@ -1317,8 +1338,16 @@ function positionLoupe() {
   loupeStage.style.transform =
     `translate(${LOUPE_RADIUS - x * LOUPE_ZOOM}px, ${LOUPE_RADIUS - y * LOUPE_ZOOM}px) scale(${LOUPE_ZOOM})`;
   if (loupeBorderClone) {
-    loupeBorderClone.style.backgroundSize = `${rect.width * LOUPE_ZOOM}px ${rect.height * LOUPE_ZOOM}px`;
-    loupeBorderClone.style.backgroundPosition = `${LOUPE_RADIUS - x * LOUPE_ZOOM}px ${LOUPE_RADIUS - y * LOUPE_ZOOM}px`;
+    const fw = rect.width * LOUPE_ZOOM;
+    const fh = rect.height * LOUPE_ZOOM;
+    const fx = LOUPE_RADIUS - x * LOUPE_ZOOM;
+    const fy = LOUPE_RADIUS - y * LOUPE_ZOOM;
+    const nw = fw * NUM_CROP.width;
+    const nh = fh * NUM_CROP.height;
+    const nx = fx + fw * NUM_CROP.left;
+    const ny = fy + fh * NUM_CROP.top;
+    loupeBorderClone.style.backgroundSize = `${nw}px ${nh}px, ${fw}px ${fh}px`;
+    loupeBorderClone.style.backgroundPosition = `${nx}px ${ny}px, ${fx}px ${fy}px`;
   }
 
   if (loupeVideoLinks.length && !loupeRaf) {
